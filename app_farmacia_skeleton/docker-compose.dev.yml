@@ -1,0 +1,50 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: appdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  localstack:
+    image: localstack/localstack:2.2
+    environment:
+      - SERVICES=s3
+      - DEBUG=1
+    ports:
+      - "4566:4566"
+    volumes:
+      - localstack:/var/lib/localstack
+
+  server:
+    build: ./server
+    depends_on:
+      - postgres
+      - redis
+      - localstack
+    environment:
+      - DATABASE_URL=postgres://user:pass@postgres:5432/appdb
+      - REDIS_URL=redis://redis:6379
+      - S3_BUCKET=localstack-bucket
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - TWILIO_SID=
+      - TWILIO_AUTH_TOKEN=
+      - TWILIO_FROM_NUMBER=
+      - JWT_SECRET=devsecret
+    ports:
+      - "3000:3000"
+volumes:
+  pgdata:
+  localstack:

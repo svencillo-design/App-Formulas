@@ -1,0 +1,17 @@
+{
+  "name": "farmacia-client",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "expo start"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.72.4",
+    "expo": "48.0.0",
+    "axios": "^1.4.0",
+    "pdf-lib": "^1.17.1",
+    "react-native-image-picker": "^5.0.1",
+    "react-native-fs": "^2.20.0"
+  }
+}
